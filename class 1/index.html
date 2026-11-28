@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jyotirmoy — Risk & Data</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: { extend: {
+    fontFamily: { serif: ['"Libre Caslon Text"','Georgia','serif'], sans: ['Inter','system-ui','sans-serif'] },
+    colors: { bg:'var(--bg)', ink:'var(--ink)', mute:'var(--mute)', teal:'var(--teal)', rule:'var(--rule)', card:'var(--card)', band:'var(--band)' },
+    maxWidth: { site:'1240px' }
+  } }
+}
+</script>
+<style>
+/* VOICE: a central bank bulletin — measured, precise, quietly confident.
+   IDEA: the portfolio reads like a credit-risk research note about its author.
+   PICTURE: a PD term-structure chart with IFRS 9 stage bands, drawn live in SVG.
+   COLOUR and TYPE: white, ink, one deep teal; Libre Caslon Text titles + Inter body.
+   LAYOUT: title across the top, two-thirds chart, one-third ruled column of figures. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e7ecec);--mute:light-dark(#5b6168,#9aa7a9);
+  --teal:light-dark(#0b5d63,#4fb3b9);--rule:light-dark(#d9dcdf,#24322f);--card:light-dark(#f6f8f8,#121c1e);--band:light-dark(#0b5d63,#0f3b3f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+h1,h2,h3{text-wrap:balance;line-height:1.08}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.scroll{overflow-x:auto}.scroll a{flex:none}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+.draw{stroke-dasharray:1400;stroke-dashoffset:1400;animation:d 1.8s ease-out .2s forwards}
+@keyframes d{to{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){.draw{animation:none;stroke-dashoffset:0}html{scroll-behavior:auto}}
+</style>
+</head>
+<body class="font-sans">
+
+<!-- NAV -->
+<header class="sticky top-0 z-30 bg-bg/95 backdrop-blur border-b border-rule">
+  <nav class="max-w-site mx-auto flex items-center justify-between gap-4 px-[max(5vw,16px)] h-16">
+    <a href="#top" class="font-serif text-xl font-bold text-ink">Jyotirmoy</a>
+    <div class="hidden md:flex items-center gap-7 text-[15px]">
+      <a href="#about" class="hover:text-teal">About</a>
+      <a href="#expertise" class="hover:text-teal">Expertise</a>
+      <a href="#projects" class="hover:text-teal">Projects</a>
+      <a href="#toolkit" class="hover:text-teal">Toolkit</a>
+      <a href="#contact" class="rounded-md bg-teal text-white px-4 py-2 font-medium hover:opacity-90">Contact</a>
+    </div>
+    <button id="menuBtn" class="md:hidden h-11 w-11 grid place-items-center rounded-md border border-rule" aria-label="Open menu" aria-expanded="false">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 5h14M3 10h14M3 15h14"/></svg>
+    </button>
+  </nav>
+  <div id="mobileMenu" class="hidden md:hidden border-t border-rule px-[max(5vw,16px)] py-3">
+    <div class="flex flex-col text-base">
+      <a href="#about" class="py-3 border-b border-rule">About</a>
+      <a href="#expertise" class="py-3 border-b border-rule">Expertise</a>
+      <a href="#projects" class="py-3 border-b border-rule">Projects</a>
+      <a href="#toolkit" class="py-3 border-b border-rule">Toolkit</a>
+      <a href="#contact" class="py-3 text-teal font-medium">Contact</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+<!-- HERO -->
+<section class="max-w-site mx-auto px-[max(5vw,16px)] pt-10 md:pt-14 pb-12 border-b border-rule">
+  <p class="text-teal font-medium mb-3">Senior Risk Manager · Data Scientist · Dhaka, Bangladesh</p>
+  <h1 class="font-serif text-[clamp(32px,5.4vw,56px)] max-w-[20ch]">Turning credit judgement into measurable, explainable models.</h1>
+  <p class="mt-5 max-w-[62ch] text-[17px] text-mute">A corporate banker who builds the models behind the decisions — borrower appraisal, trade finance and sector analysis on one side; Python, R, SPSS and EViews on the other.</p>
+  <div class="mt-7 flex flex-wrap gap-3">
+    <a href="#projects" class="inline-flex items-center h-11 px-5 rounded-md bg-teal text-white font-medium hover:opacity-90">View projects</a>
+    <a href="#contact" class="inline-flex items-center h-11 px-5 rounded-md border border-ink/30 font-medium hover:border-teal hover:text-teal">Get in touch</a>
+  </div>
+
+  <div class="mt-10 grid gap-8 lg:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] items-stretch">
+    <figure class="rounded-xl border border-rule bg-card p-4 sm:p-6">
+      <figcaption class="flex flex-wrap justify-between gap-2 text-sm text-mute mb-2">
+        <span class="font-medium text-ink">Cumulative PD by IFRS 9 stage</span>
+        <span>Illustrative curve</span>
+      </figcaption>
+      <div class="fig" id="pdFig"><svg id="pdSvg" role="img" aria-label="Illustrative cumulative probability of default curves for Stage 1, 2 and 3 over 60 months"></svg></div>
+    </figure>
+    <aside class="flex flex-col">
+      <h2 class="font-serif text-2xl mb-2">At a glance</h2>
+      <dl class="divide-y divide-rule border-y border-rule">
+        <div class="py-4 flex justify-between gap-4"><dt class="text-mute">Domain</dt><dd class="text-right font-medium">Corporate credit &amp; trade finance</dd></div>
+        <div class="py-4 flex justify-between gap-4"><dt class="text-mute">Sector depth</dt><dd class="text-right font-medium">Textile &amp; spinning mills</dd></div>
+        <div class="py-4 flex justify-between gap-4"><dt class="text-mute">Modelling</dt><dd class="text-right font-medium">PD, ECL, early warning, time series</dd></div>
+        <div class="py-4 flex justify-between gap-4"><dt class="text-mute">Languages</dt><dd class="text-right font-medium">Python · R · SPSS · EViews</dd></div>
+        <div class="py-4 flex justify-between gap-4"><dt class="text-mute">Speaks</dt><dd class="text-right font-medium">Bengali · English</dd></div>
+      </dl>
+    </aside>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="max-w-site mx-auto px-[max(5vw,16px)] py-14 md:py-20 grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+  <h2 class="font-serif text-[clamp(28px,3.4vw,40px)]">About</h2>
+  <div class="space-y-5 text-[17px] max-w-[66ch]">
+    <p>I work in corporate banking as a senior risk manager, appraising borrowers and structuring trade-finance exposure, with particular depth in Bangladesh's textile and spinning sector.</p>
+    <p>Alongside the credit desk I work as a data scientist. I build probability-of-default models, IFRS 9 expected-credit-loss frameworks, early-warning systems for SME distress and forecasting dashboards — and I care that each model can be explained to a credit committee, not just scored on a test set.</p>
+    <p class="text-mute">Currently focused on machine learning for credit risk and explainable AI, and preparing for doctoral research in the field.</p>
+  </div>
+</section>
+
+<!-- EXPERTISE band -->
+<section id="expertise" class="bg-band text-white">
+  <div class="max-w-site mx-auto px-[max(5vw,16px)] py-14 md:py-20">
+    <h2 class="font-serif text-[clamp(28px,3.4vw,40px)] max-w-[24ch]">Where banking meets statistics</h2>
+    <div id="expGrid" class="mt-10 grid gap-px bg-white/15 sm:grid-cols-2 lg:grid-cols-4 rounded-lg overflow-hidden"></div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects" class="max-w-site mx-auto px-[max(5vw,16px)] py-14 md:py-20">
+  <div class="flex flex-wrap items-end justify-between gap-4 mb-8">
+    <h2 class="font-serif text-[clamp(28px,3.4vw,40px)]">Selected work</h2>
+    <div class="scroll flex gap-2" role="tablist" id="filters"></div>
+  </div>
+  <div id="projGrid" class="grid gap-6 md:grid-cols-2 lg:grid-cols-3"></div>
+</section>
+
+<!-- TOOLKIT -->
+<section id="toolkit" class="border-t border-rule">
+  <div class="max-w-site mx-auto px-[max(5vw,16px)] py-14 md:py-20 grid gap-10 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)]">
+    <div>
+      <h2 class="font-serif text-[clamp(28px,3.4vw,40px)]">Toolkit</h2>
+      <p class="mt-4 text-mute max-w-[40ch]">The software and methods I use day to day, from appraisal notes to model validation.</p>
+    </div>
+    <div id="toolGrid" class="grid gap-x-10 gap-y-8 sm:grid-cols-2"></div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="bg-card border-t border-rule">
+  <div class="max-w-site mx-auto px-[max(5vw,16px)] py-14 md:py-20 grid gap-10 md:grid-cols-2">
+    <div>
+      <h2 class="font-serif text-[clamp(28px,3.4vw,40px)]">Let's talk credit, data or research</h2>
+      <p class="mt-4 text-mute max-w-[46ch]">Open to collaboration on credit-risk modelling, sector studies and academic work.</p>
+      <dl class="mt-8 space-y-4">
+        <div><dt class="text-sm text-mute">Email</dt><dd class="font-medium">jyotirmoy@example.com</dd></div>
+        <div><dt class="text-sm text-mute">Location</dt><dd class="font-medium">Dhaka, Bangladesh</dd></div>
+        <div><dt class="text-sm text-mute">LinkedIn</dt><dd class="font-medium">linkedin.com/in/your-profile</dd></div>
+      </dl>
+      <p class="mt-6 text-sm text-mute">Contact details above are placeholders — replace with your own.</p>
+    </div>
+    <form id="contactForm" class="space-y-4" novalidate>
+      <div>
+        <label for="cName" class="block text-sm font-medium mb-1">Name</label>
+        <input id="cName" required class="w-full h-11 rounded-md border border-rule bg-bg px-3 text-base">
+      </div>
+      <div>
+        <label for="cEmail" class="block text-sm font-medium mb-1">Email</label>
+        <input id="cEmail" type="email" required class="w-full h-11 rounded-md border border-rule bg-bg px-3 text-base">
+      </div>
+      <div>
+        <label for="cMsg" class="block text-sm font-medium mb-1">Message</label>
+        <textarea id="cMsg" rows="5" required class="w-full rounded-md border border-rule bg-bg px-3 py-2 text-base"></textarea>
+      </div>
+      <button class="h-11 px-6 rounded-md bg-teal text-white font-medium hover:opacity-90">Send message</button>
+      <p id="formNote" class="text-sm" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer class="border-t border-rule">
+  <div class="max-w-site mx-auto px-[max(5vw,16px)] py-8 flex flex-wrap justify-between gap-3 text-sm text-mute">
+    <span>© 2026 Jyotirmoy · Risk &amp; Data Science</span>
+    <a href="#top" class="hover:text-teal">Back to top ↑</a>
+  </div>
+</footer>
+
+<script>
+{
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* Mobile menu */
+const menuBtn = document.getElementById('menuBtn'), menu = document.getElementById('mobileMenu');
+menuBtn.addEventListener('click', () => {
+  const open = menu.classList.toggle('hidden') === false;
+  menuBtn.setAttribute('aria-expanded', open);
+});
+menu.addEventListener('click', e => { if (e.target.tagName === 'A') { menu.classList.add('hidden'); menuBtn.setAttribute('aria-expanded', false); } });
+
+/* Expertise */
+const expertise = [
+  ['Credit appraisal', 'Borrower analysis, cash-flow and ratio review, sector risk for textile and spinning mills.'],
+  ['Trade finance', 'LC, import and export finance structures, limits and exposure monitoring.'],
+  ['IFRS 9 & ECL', 'Staging, point-in-time PD, LGD and EAD — built in Excel, SAS and Python.'],
+  ['Machine learning', 'Default prediction, early-warning signals and explainable AI (SHAP) for credit decisions.']
+];
+document.getElementById('expGrid').innerHTML = expertise.map(([t, d]) =>
+  `<div class="bg-band p-6"><h3 class="font-serif text-xl mb-2">${esc(t)}</h3><p class="text-white/80 text-[15px]">${esc(d)}</p></div>`).join('');
+
+/* Projects */
+const projects = [
+  {t:'SME credit early-warning system', c:'Credit risk', d:'Thesis project flagging SME credit distress early from loan-level bank data, so relationship teams can act before default.', tags:['Python','Classification','EWS']},
+  {t:'Loan default prediction with explainable AI', c:'Research', d:'Comparison of ML algorithms for default prediction, with explainability so results can be defended in front of a credit committee.', tags:['ML','XAI','Benchmarking']},
+  {t:'Systematic literature review: loan default ML', c:'Research', d:'Structured review of the academic literature on machine-learning approaches to loan default prediction.', tags:['SLR','Methodology']},
+  {t:'IFRS 9 & credit risk course series', c:'Credit risk', d:'Self-study series covering ECL basics, point-in-time PD in Excel, and implementation in SAS and Python.', tags:['IFRS 9','SAS','Excel']},
+  {t:'Cotton & spinning sector credit report', c:'Banking', d:'Sector report used to evaluate spinning-mill borrowers in Bangladesh: cotton prices, margins and key risks.', tags:['Sector analysis','Textile']},
+  {t:'DSE bank-stock forecasting dashboards', c:'Data science', d:'SARIMA forecasts for Dhaka Stock Exchange–listed bank stocks, presented as interactive dashboards.', tags:['R','SARIMA','Time series']},
+  {t:'Textile group executive dashboards', c:'Banking', d:'Board-level dashboards consolidating exposure and performance across textile-sector banking relationships.', tags:['Dashboards','Reporting']},
+  {t:'Geospatial study: GM agriculture & carbon', c:'Research', d:'Research section using Google Earth Engine (NDVI, land use) to study GM agriculture and carbon footprint.', tags:['GEE','NDVI','LULC']}
+];
+const cats = ['All', ...new Set(projects.map(p => p.c))];
+let active = 'All';
+const filters = document.getElementById('filters'), projGrid = document.getElementById('projGrid');
+const renderFilters = () => filters.innerHTML = cats.map(c =>
+  `<button role="tab" aria-selected="${c===active}" data-c="${esc(c)}" class="h-11 px-4 rounded-full border text-sm font-medium whitespace-nowrap ${c===active ? 'bg-ink text-bg border-ink' : 'border-rule hover:border-teal'}">${esc(c)}</button>`).join('');
+const renderProjects = () => projGrid.innerHTML = projects.filter(p => active==='All' || p.c===active).map(p => `
+  <article class="flex flex-col rounded-xl border border-rule bg-bg p-6 hover:border-teal transition-colors">
+    <p class="text-sm text-teal font-medium">${esc(p.c)}</p>
+    <h3 class="font-serif text-xl mt-2">${esc(p.t)}</h3>
+    <p class="mt-3 text-[15px] text-mute flex-1">${esc(p.d)}</p>
+    <ul class="mt-5 flex flex-wrap gap-2">${p.tags.map(t => `<li class="text-[13px] rounded bg-card border border-rule px-2 py-1">${esc(t)}</li>`).join('')}</ul>
+  </article>`).join('');
+filters.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; active = b.dataset.c; renderFilters(); renderProjects(); });
+renderFilters(); renderProjects();
+
+/* Toolkit */
+const tools = [
+  ['Programming', ['Python (pandas, scikit-learn, statsmodels)', 'R (tidyverse, forecast)', 'SAS']],
+  ['Statistics & econometrics', ['SPSS', 'EViews', 'Regression, logit/probit', 'ARIMA / SARIMA']],
+  ['Credit risk methods', ['PD, LGD, EAD', 'IFRS 9 staging & ECL', 'Scorecards & early warning', 'Explainable AI (SHAP)']],
+  ['Reporting', ['Excel financial models', 'HTML dashboards', 'Board & committee papers']]
+];
+document.getElementById('toolGrid').innerHTML = tools.map(([h, items]) => `
+  <div><h3 class="font-semibold border-b-2 border-ink pb-2 mb-3">${esc(h)}</h3>
+  <ul class="space-y-2 text-[15px]">${items.map(i => `<li class="flex gap-2"><span class="text-teal">—</span>${esc(i)}</li>`).join('')}</ul></div>`).join('');
+
+/* PD chart: illustrative cumulative PD = 1-(1-annual)^(t/12) */
+const s = document.getElementById('pdSvg');
+const series = [
+  {n:'Stage 1', a:0.012, col:'var(--teal)'},
+  {n:'Stage 2', a:0.09,  col:'#c98a1b'},
+  {n:'Stage 3', a:0.45,  col:'#b3263a'}
+];
+const draw = () => {
+  const W = s.clientWidth, H = s.clientHeight; if (!W || !H) return;
+  const small = W < 520, L = small ? 34 : 46, R = small ? 62 : 80, T = 14, B = 30;
+  const x = m => L + (m/60) * (W-L-R), y = v => T + (1 - v) * (H-T-B);
+  const ticks = small ? [0, .5, 1] : [0, .25, .5, .75, 1];
+  let g = ticks.map(v => `<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${L-8}" y="${y(v)+4}" text-anchor="end" font-size="12" fill="var(--mute)">${v*100}%</text>`).join('');
+  g += [0, 12, 24, 36, 48, 60].filter((m,i) => !small || i % 2 === 0).map(m => `<text x="${x(m)}" y="${H-8}" text-anchor="middle" font-size="12" fill="var(--mute)">${m}m</text>`).join('');
+  g += series.map(se => {
+    const pts = []; for (let m = 0; m <= 60; m++) pts.push(`${x(m).toFixed(1)},${y(1 - (1-se.a)**(m/12)).toFixed(1)}`);
+    const end = 1 - (1-se.a)**5;
+    return `<polyline class="draw" points="${pts.join(' ')}" fill="none" stroke="${se.col}" stroke-width="2.5" stroke-linejoin="round"/>
+      <circle cx="${x(60)}" cy="${y(end)}" r="4" fill="${se.col}"/>
+      <text x="${x(60)+8}" y="${y(end)+4}" font-size="12" font-weight="600" fill="${se.col}">${se.n}</text>`;
+  }).join('');
+  s.setAttribute('viewBox', `0 0 ${W} ${H}`);
+  s.innerHTML = g;
+};
+const pdObserver = new ResizeObserver(draw); pdObserver.observe(s);
+
+/* Contact form — no backend in this page */
+document.getElementById('contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target, note = document.getElementById('formNote');
+  if (!f.checkValidity()) { note.textContent = 'Please fill in your name, a valid email and a message.'; note.style.color = '#b3263a'; return; }
+  note.style.color = 'var(--mute)';
+  note.textContent = 'Form checked. To actually receive messages, connect this form to a service such as Formspree or your own backend.';
+});
+}
+</script>
+</body>
+</html>
